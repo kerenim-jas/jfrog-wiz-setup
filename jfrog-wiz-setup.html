@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JFrog Runtime — Wiz Integration Setup</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --frog:#40BE46;        /* JFrog green */
+    --frog-dark:#2E9E38;
+    --frog-deep:#0B3D14;
+    --ink:#1a1d21;
+    --ink-dim:#5b6470;
+    --line:#e4e8ec;
+    --bg-soft:#f5f8f5;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{width:210mm;min-height:297mm;position:relative;padding:0 0 26mm;}
+
+  /* ---- header band ---- */
+  .top{background:linear-gradient(120deg,var(--frog-deep) 0%,var(--frog-dark) 55%,var(--frog) 100%);
+    color:#fff;padding:20mm 18mm 14mm;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:16mm;}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;}
+  .brand .word{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+  .brand .word span{color:#cdead0;}
+  .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#bfe9c4;margin:0 0 8px;}
+  .top h1{font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;}
+  .top p{margin:0;font-size:13.5px;color:#e6f5e8;max-width:150mm;line-height:1.5;}
+  .phase{display:inline-block;margin-top:12px;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:999px;}
+
+  /* ---- body ---- */
+  .body{padding:12mm 18mm 0;}
+  .prereq{background:var(--bg-soft);border:1px solid var(--line);border-left:4px solid var(--frog);
+    border-radius:8px;padding:13px 16px;margin-bottom:11mm;}
+  .prereq h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--frog-dark);}
+  .prereq ul{margin:0;padding-left:18px;color:var(--ink-dim);font-size:12.5px;line-height:1.65;}
+  .prereq code{font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--frog-deep);}
+
+  .steps{display:flex;flex-direction:column;gap:9px;}
+  .step{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:13px 16px;}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--frog);color:#fff;
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .step .c h4{margin:0 0 3px;font-size:14px;font-weight:700;}
+  .step .c p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.55;}
+  .step .c .path{font-family:var(--mono);font-size:11.5px;color:var(--frog-deep);background:var(--bg-soft);
+    border:1px solid var(--line);border-radius:5px;padding:2px 7px;display:inline-block;margin-top:5px;}
+  .step .c code{font-family:var(--mono);font-size:11.5px;color:var(--frog-deep);}
+
+  .note{margin-top:10mm;font-size:11.5px;color:var(--ink-dim);background:#fff;border:1px dashed var(--line);
+    border-radius:8px;padding:11px 14px;}
+  .note b{color:var(--ink);}
+
+  /* ---- footer ---- */
+  .foot{position:absolute;bottom:0;left:0;right:0;height:16mm;padding:0 18mm;
+    display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--frog);
+    font-size:10px;color:var(--ink-dim);}
+  .foot .g{color:var(--frog-dark);font-weight:700;}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div class="brand">
+        <span class="mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="22" rx="6" fill="#40BE46"/>
+            <circle cx="8.5" cy="9.5" r="2.6" fill="#fff"/>
+            <circle cx="15.5" cy="9.5" r="2.6" fill="#fff"/>
+            <circle cx="8.5" cy="9.7" r="1.1" fill="#0B3D14"/>
+            <circle cx="15.5" cy="9.7" r="1.1" fill="#0B3D14"/>
+            <path d="M7 15 q5 4 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="word">JFrog<span> Security</span></span>
+      </div>
+      <p class="eyebrow">Integration Setup Guide</p>
+      <h1>JFrog Runtime — Wiz Integration</h1>
+      <p>Connect JFrog Runtime to Wiz to bring live cloud runtime telemetry into JFrog Live Assessment, matched to your Artifactory artifacts, Xray findings, and AppTrust provenance.</p>
+      <span class="phase">Phase 1 · API Data Integration</span>
+    </div>
+
+    <div class="body">
+      <div class="prereq">
+        <h3>Before you begin</h3>
+        <ul>
+          <li>Admin access to the JFrog Platform (JPD).</li>
+          <li>A Wiz tenant with permission to create a <b>service account</b> (OAuth2 client credentials).</li>
+          <li>Your Wiz <b>GraphQL region endpoint</b> — e.g. <code>https://api.&lt;region&gt;.app.wiz.io/graphql</code>.</li>
+        </ul>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="c">
+          <h4>Open the Wiz connector</h4>
+          <p>In the JFrog Platform, navigate to the Runtime integrations settings.</p>
+          <span class="path">Administration → Runtime → Integrations → Wiz</span>
+        </div></div>
+
+        <div class="step"><div class="n">2</div><div class="c">
+          <h4>Create a Wiz OAuth2 service account</h4>
+          <p>In Wiz, create a service account (client credentials) with <b>read</b> scope for:</p>
+          <p style="margin-top:5px;"><code>cloudResources</code> · <code>containerImages</code> · <code>cloudEvents</code></p>
+        </div></div>
+
+        <div class="step"><div class="n">3</div><div class="c">
+          <h4>Enter the credentials</h4>
+          <p>Paste the <b>Client ID</b>, <b>Client Secret</b>, and the Wiz <b>region GraphQL endpoint</b> into the JFrog Wiz connector.</p>
+        </div></div>
+
+        <div class="step"><div class="n">4</div><div class="c">
+          <h4>Test the connection</h4>
+          <p>Click <b>Test connection</b> to verify authentication and reachability of the Wiz GraphQL API.</p>
+        </div></div>
+
+        <div class="step"><div class="n">5</div><div class="c">
+          <h4>Save</h4>
+          <p>Save the connector. The first ingestion runs immediately; subsequent runs execute on a scheduled cycle (~every 24 hours).</p>
+        </div></div>
+
+        <div class="step"><div class="n">6</div><div class="c">
+          <h4>View results in Live Assessment</h4>
+          <p>Open <b>Live Assessment</b> to see Wiz-sourced running containers and processes, matched by image digest to their Artifactory artifacts, Xray scan results, and AppTrust provenance.</p>
+        </div></div>
+      </div>
+
+      <div class="note">
+        <b>How it works:</b> the integration runs server-side inside the JFrog Platform. A scheduled job authenticates to the Wiz GraphQL API and pulls running containers, container-image inventory, and runtime process events. Data is normalized (clusters, images, containers, workloads) and matched to Artifactory artifacts by <b>image digest</b> — the link that connects a running workload to its JFrog artifact, scan results, and provenance.
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>© JFrog Ltd. — Internal / Partner Integration Documentation</span>
+      <span class="g">jfrog.com</span>
+    </div>
+  </div>
+</body>
+</html>
